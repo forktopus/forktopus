@@ -22,9 +22,6 @@ on:
       # Шаблоны обращений и PR не участвуют в сборке и проверках приложения.
       - '!.github/ISSUE_TEMPLATE/**'
       - '!.github/pull_request_template.md'
-      # Лендинг публикует отдельный workflow Pages.
-      - '!www/**'
-      - '!.github/workflows/pages.yml'
   pull_request:
     paths: *checked-paths
   # Выпуск требует успешного CI своего коммита: после правок только
@@ -79,8 +76,6 @@ jobs:
                   ':(top,exclude,glob)docker/**' \
                   ':(top,exclude,glob).github/ISSUE_TEMPLATE/**' \
                   ':(top,exclude,glob).github/pull_request_template.md' \
-                  ':(top,exclude,glob)www/**' \
-                  ':(top,exclude,glob).github/workflows/pages.yml' \
                   ':(top,exclude,glob).github/workflows/**'; then
               build=true
             fi

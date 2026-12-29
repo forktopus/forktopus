@@ -94,7 +94,7 @@ bash scripts/release.sh --os windows     # отдельный .exe и устан
 - на Linux — в Docker-образе `wails-cross` (Zig и macOS SDK внутри; один раз `wails3 task setup:docker`, образ ~4 ГБ на диске). SDK образ скачивает из стороннего репозитория, а не у Apple. `.app` получается без подписи — на Mac перед первым запуском: `xattr -cr forktopus.app && codesign --force --deep --sign - forktopus.app`;
 - на macOS — нативно (нужен Xcode), с ad-hoc подписью.
 
-CI (GitHub Actions) на push и PR проверяет формат, типы, тесты фронтенда и Go и актуальность bindings; на push в `main` с изменениями приложения и при ручном запуске тем же скриптом собирает файлы на Linux, Windows и macOS и прикладывает их к запуску. Изменения только workflow (в том числе вместе с документацией и шаблонами) проходят проверки без сборок файлов поставки. Коммиты только с документацией или шаблонами issue/PR CI пропускает. В каталоге `www/` лежат исходники лендинга со скриншотами из демо-режима. Релиз публикуется из файлов поставки: `go run ./scripts/release plan|prepare|publish` — порядок в [docs/release.md](docs/release.md).
+CI (GitHub Actions) на push и PR проверяет формат, типы, тесты фронтенда и Go и актуальность bindings; на push в `main` с изменениями приложения и при ручном запуске тем же скриптом собирает файлы на Linux, Windows и macOS и прикладывает их к запуску. Изменения только workflow (в том числе вместе с документацией и шаблонами) проходят проверки без сборок файлов поставки. Коммиты только с документацией или шаблонами issue/PR CI пропускает. Релиз публикуется из файлов поставки: `go run ./scripts/release plan|prepare|publish` — порядок в [docs/release.md](docs/release.md).
 
 Файлы приложения:
 
