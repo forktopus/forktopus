@@ -12,7 +12,7 @@ priority: "extra"
 maintainer: "yarkovaleksei <yarkov_aleksei@mail.ru>"
 description: "Все ваши Git-репозитории на одном экране"
 vendor: "Forktopus"
-homepage: "https://github.com/forktopus/forktopus"
+homepage: "https://alekseyyarkov.ru/posts/forktopus/"
 license: "MIT"
 release: "1"
 
